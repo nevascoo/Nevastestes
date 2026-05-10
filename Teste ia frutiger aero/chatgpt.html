@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frutiger Music</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+body{
+
+background:
+radial-gradient(circle at 20% 20%, #bdf3ff, transparent 40%),
+radial-gradient(circle at 80% 0%, #8ad9ff, transparent 35%),
+linear-gradient(180deg,#eaffff,#b4e7ff);
+
+height:100vh;
+display:grid;
+grid-template-columns:260px 1fr;
+grid-template-rows:1fr 90px;
+
+color:#083c55;
+
+}
+
+/* sidebar */
+
+.sidebar{
+
+grid-row:1/3;
+background:rgba(255,255,255,0.35);
+backdrop-filter:blur(20px);
+border-right:1px solid rgba(255,255,255,0.6);
+padding:25px;
+
+display:flex;
+flex-direction:column;
+gap:20px;
+
+}
+
+.logo{
+
+font-size:22px;
+font-weight:700;
+color:#0077aa;
+
+}
+
+.nav a{
+
+display:block;
+padding:10px;
+border-radius:10px;
+text-decoration:none;
+color:#045c80;
+transition:.2s;
+
+}
+
+.nav a:hover{
+
+background:rgba(255,255,255,0.45);
+
+}
+
+/* main */
+
+main{
+
+padding:35px;
+overflow:auto;
+
+}
+
+.section{
+
+margin-bottom:40px;
+
+}
+
+.section h2{
+
+margin-bottom:18px;
+font-weight:600;
+
+}
+
+.cards{
+
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+gap:20px;
+
+}
+
+.card{
+
+background:rgba(255,255,255,0.35);
+backdrop-filter:blur(14px);
+border-radius:16px;
+padding:15px;
+transition:.25s;
+cursor:pointer;
+
+box-shadow:
+0 10px 30px rgba(0,120,160,.15),
+inset 0 1px rgba(255,255,255,.6);
+
+}
+
+.card:hover{
+
+transform:translateY(-4px);
+background:rgba(255,255,255,0.55);
+
+}
+
+.cover{
+
+height:120px;
+border-radius:12px;
+
+background:
+linear-gradient(135deg,#4cd6ff,#9af7ff);
+
+margin-bottom:10px;
+
+}
+
+.title{
+
+font-size:14px;
+font-weight:600;
+
+}
+
+.artist{
+
+font-size:12px;
+opacity:.7;
+
+}
+
+/* player */
+
+.player{
+
+grid-column:2;
+background:rgba(255,255,255,0.35);
+backdrop-filter:blur(20px);
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+padding:0 30px;
+
+border-top:1px solid rgba(255,255,255,.6);
+
+}
+
+.track{
+
+display:flex;
+align-items:center;
+gap:12px;
+
+}
+
+.track-cover{
+
+width:55px;
+height:55px;
+border-radius:10px;
+
+background:linear-gradient(135deg,#6ee7ff,#9dffcc);
+
+}
+
+.controls{
+
+display:flex;
+gap:18px;
+
+}
+
+.btn{
+
+width:36px;
+height:36px;
+border-radius:50%;
+
+background:linear-gradient(#ffffff,#c9f3ff);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+box-shadow:0 4px 10px rgba(0,0,0,.15);
+cursor:pointer;
+
+}
+
+.btn:hover{
+
+transform:scale(1.05);
+
+}
+
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+<div class="logo">🌿 Frutiger Music</div>
+
+<div class="nav">
+<a href="#">Home</a>
+<a href="#">Buscar</a>
+<a href="#">Biblioteca</a>
+</div>
+
+<div class="nav">
+<a href="#">Playlist Aero</a>
+<a href="#">Nature Sounds</a>
+<a href="#">Digital Dreams</a>
+</div>
+
+</aside>
+
+<main>
+
+<div class="section">
+<h2>Recomendado</h2>
+
+<div class="cards">
+
+<div class="card">
+<div class="cover"></div>
+<div class="title">Sky Breeze</div>
+<div class="artist">Aero Sound</div>
+</div>
+
+<div class="card">
+<div class="cover"></div>
+<div class="title">Crystal Lake</div>
+<div class="artist">Blue Horizon</div>
+</div>
+
+<div class="card">
+<div class="cover"></div>
+<div class="title">Future Nature</div>
+<div class="artist">Nova Fields</div>
+</div>
+
+<div class="card">
+<div class="cover"></div>
+<div class="title">Digital Garden</div>
+<div class="artist">Soft Cloud</div>
+</div>
+
+</div>
+</div>
+
+<div class="section">
+<h2>Daily Mix</h2>
+
+<div class="cards">
+
+<div class="card">
+<div class="cover"></div>
+<div class="title">Morning Light</div>
+<div class="artist">Various</div>
+</div>
+
+<div class="card">
+<div class="cover"></div>
+<div class="title">Aero Chill</div>
+<div class="artist">Various</div>
+</div>
+
+<div class="card">
+<div class="cover"></div>
+<div class="title">Ocean Data</div>
+<div class="artist">Various</div>
+</div>
+
+</div>
+</div>
+
+</main>
+
+<div class="player">
+
+<div class="track">
+
+<div class="track-cover"></div>
+
+<div>
+<div class="title">Waiting Room</div>
+<div class="artist">Frutiger Artist</div>
+</div>
+
+</div>
+
+<div class="controls">
+
+<div class="btn">⏮</div>
+<div class="btn">▶</div>
+<div class="btn">⏭</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

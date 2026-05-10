@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frutiger Music Player</title>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.4);
+            --glossy-green: linear-gradient(180deg, #a8e063 0%, #56ab2f 100%);
+            --aero-blue: #0093E9;
+            --sky-gradient: linear-gradient(135deg, #85FFBD 0%, #FFFB7D 100%);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=2000') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            display: grid;
+            grid-template-columns: 240px 1fr 300px;
+            color: #003366;
+        }
+
+        /* Efeito de Vidro (Aero Glass) */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin: 10px;
+            border-radius: 15px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            padding: 20px;
+        }
+
+        .sidebar h2 { font-size: 1.2rem; color: #1d4e89; }
+        
+        .nav-item {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.5);
+            box-shadow: inset 0 0 10px white;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        /* Card Glossy (Brilhante) */
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(240,240,240,1) 100%);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            border-color: var(--aero-blue);
+        }
+
+        .card-img {
+            width: 100%;
+            aspect-ratio: 1;
+            background: var(--sky-gradient);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: inset 0 0 15px rgba(255,255,255,0.8);
+        }
+
+        /* Player Bar */
+        .player-bar {
+            position: fixed;
+            bottom: 0;
+            width: calc(100% - 20px);
+            height: 80px;
+            margin: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-sizing: border-box;
+            background: linear-gradient(180deg, rgba(255,255,255,0.8) 0%, rgba(200,220,240,0.8) 100%);
+        }
+
+        .play-button {
+            width: 50px;
+            height: 50px;
+            background: var(--glossy-green);
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2), inset 0 5px 5px rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+
+        /* Bolhas Decorativas */
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar glass-panel">
+        <h2>Sua Biblioteca</h2>
+        <div class="nav-item">🏠 Início</div>
+        <div class="nav-item">🔍 Buscar</div>
+        <div class="nav-item">📂 Playlists</div>
+        <div class="nav-item">✨ Vibes Aero</div>
+    </aside>
+
+    <main class="main-content glass-panel">
+        <h1>Bem-vindo ao Futuro</h1>
+        <div class="grid-container">
+            <div class="card"><div class="card-img"></div><strong>Tokyo City</strong></div>
+            <div class="card"><div class="card-img"></div><strong>Nature Mix</strong></div>
+            <div class="card"><div class="card-img"></div><strong>Sky High</strong></div>
+            <div class="card"><div class="card-img"></div><strong>Glossy Beats</strong></div>
+        </div>
+    </main>
+
+    <section class="right-panel glass-panel">
+        <h2 style="padding: 20px;">Fila</h2>
+        <div style="text-align: center;">
+            <div style="width: 200px; height: 200px; background: var(--sky-gradient); margin: 0 auto; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);"></div>
+            <h3>Waiting Room</h3>
+            <p>Overscorn</p>
+        </div>
+    </section>
+
+    <footer class="player-bar glass-panel">
+        <div class="info"><strong>Tocando agora:</strong> Eco da Natureza</div>
+        <div class="controls">
+            <button class="play-button"></button>
+        </div>
+        <div class="volume">
+            <input type="range" min="0" max="100" value="70">
+        </div>
+    </footer>
+
+</body>
+</html>
